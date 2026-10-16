@@ -154,6 +154,13 @@
             ];
           };
 
+          "swtest" = {
+            deployment.targetHost = "swtest";
+            imports = [
+              ./machines/swtest
+            ];
+          };
+
           "nat64" = {
             deployment.targetHost = "nat64.vlan210.cfg.ix.fra.infra.as62028.de";
             deployment.targetUser = "root";
