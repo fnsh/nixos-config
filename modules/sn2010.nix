@@ -15,13 +15,61 @@
       structuredExtraConfig = with lib.kernel; {
         NET_VENDOR_MELLANOX = yes;
         MELLANOX_PLATFORM = yes;
+
+        MLXSW_CORE = yes;
+        MLXSW_CORE_HWMON = yes;
+        MLXSW_CORE_THERMAL = yes;
+
+        MLXSW_I2C = yes;
+        MLXSW_PCI = yes;
+        # MLXSW_SPECTRUM = yes; What?
+
+        I2C_MLXCPLD = yes;
+        MLX_PLATFORM = yes;
+        MLXREG_HOTPLUG = yes;
+        MLXREG_IO = yes;
+        MLX_WDT = yes;
+        MLXREG_LC = yes;
+        # I2C_MUX_MLXCPLD = yes;
+        SENSORS_MLXREG_FAN = yes;
+        LEDS_MLXREG = yes;
+        LEDS_MLXCPLD = yes;
+
+
+        NET_IPIP=module;
+        NET_IPGRE_DEMUX=module;
+        NET_IPGRE=module;
+        IPV6_GRE=module;
+        IP_MROUTE_MULTIPLE_TABLES=yes;
+        IP_MULTIPLE_TABLES=yes;
+        IPV6_MULTIPLE_TABLES=yes;
+        BRIDGE=module;
+        VLAN_8021Q=module;
+        BRIDGE_VLAN_FILTERING=yes;
+        BRIDGE_IGMP_SNOOPING=yes;
+        NET_SWITCHDEV=yes;
+        MLXSW_MINIMAL=yes;
+        MLXSW_SPECTRUM=module;
+        MLXSW_SPECTRUM_DCB=yes;
+        NET_SCH_PRIO=module;
+        NET_SCH_RED=module;
+        NET_SCH_INGRESS=module;
+        NET_CLS=yes;
+        NET_CLS_ACT=yes;
+        NET_CLS_MATCHALL=module;
+        NET_ACT_GACT=module;
+        NET_ACT_MIRRED=module;
+        NET_ACT_SAMPLE=module;
+        NET_ACT_VLAN=module;
+        NET_L3_MASTER_DEV=yes;
+        NET_VRF=module;
+       
         NET_DEVLINK = yes;
         I2C = yes;
         I2C_BOARDINFO = yes;
         I2C_CHARDEV = module;
         I2C_MUX = module;
         I2C_MUX_REG = module;
-        I2C_MUX_MLXCPLD = module;
         REGMAP = yes;
         REGMAP_I2C = yes;
         SYSFS = yes;
@@ -31,16 +79,6 @@
         IIO_SYSFS_TRIGGER = module;
         NVMEM_SYSFS = yes;
         NVME_HWMON = yes;
-        MLXSW_CORE = module;
-        MLXSW_CORE_HWMON = yes;
-        MLXSW_PCI = module;
-        MLXSW_SPECTRUM = module;
-        I2C_MLXCPLD = module;
-        MLX_PLATFORM = module;
-        MLXREG_HOTPLUG = module;
-        MLXREG_IO = module;
-        MLX_WDT = module;
-        MLXREG_LC = module;
         THERMAL = yes;
         THERMAL_HWMON = yes;
         THERMAL_DEFAULT_GOV_STEP_WISE = yes;
@@ -48,14 +86,13 @@
         PMBUS = module;
         SENSORS_PMBUS = module;
         HWMON = yes;
-        SENSORS_MLXREG_FAN = module;
         SENSORS_JC42 = module;
         SENSORS_LM75 = module;
         SENSORS_TMP102 = module;
         SENSORS_TMP421 = module;
         SENSORS_STTS751 = module;
         SENSORS_EMC1403 = module;
-        LEDS_MLXREG = module;
+
         LEDS_TRIGGERS = yes;
         LEDS_TRIGGER_TIMER = module;
         NEW_LEDS = yes;
