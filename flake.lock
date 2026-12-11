@@ -133,11 +133,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786797086,
-        "narHash": "sha256-rnVgZABEiTQX6TZ/qBMh2pg8/U3AYEoyJ6I2rHGBXJg=",
+        "lastModified": 1797013255,
+        "narHash": "sha256-PDuom0Lc//Jm214WeUtOMR54dK1fh+cgMwKZlLITlyw=",
         "owner": "fnsh",
         "repo": "fastd-server-side-ratelimit",
-        "rev": "d1ad49f8caa98145b0a75950ffa52e2c99cc38a4",
+        "rev": "e2fda96dbb77fde2de2426fb4a809d8051509bf4",
         "type": "github"
       },
       "original": {
