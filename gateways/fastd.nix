@@ -85,34 +85,35 @@ in
         {
           # default fallback (matches any target/subtarget not otherwise matched)
           target = "";
+          # This is based on the assumption we have a VDSL100 Line-Rate
           initialDownstreamRate = 85000;
           initialUpstreamRate = 35000;
         }
         {
           target = "ath79";
-          initialDownstreamRate = 40000;
-          initialUpstreamRate = 10000;
+          maxDownstreamRate = 40000;
+          maxUpstreamRate = 10000;
         }
         {
           target = "ipq40xx";
-          initialDownstreamRate = 70000;
-          initialUpstreamRate = 20000;
+          maxDownstreamRate = 70000;
+          maxUpstreamRate = 20000;
         }
         {
           target = "lantiq";
-          initialDownstreamRate = 7000;
-          initialUpstreamRate = 2000;
+          maxDownstreamRate = 7000;
+          maxUpstreamRate = 2000;
         }
         {
           target = "ramips";
-          initialDownstreamRate = 15000;
-          initialUpstreamRate = 4000;
+          maxDownstreamRate = 15000;
+          maxUpstreamRate = 4000;
         }
         {
           target = "ramips";
           subtarget = "mt7621";
-          initialDownstreamRate = 70000;
-          initialUpstreamRate = 30000;
+          maxDownstreamRate = 70000;
+          maxUpstreamRate = 30000;
         }
       ];
     };
