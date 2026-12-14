@@ -26,14 +26,17 @@
   ];
 
   systemd.services.yanic = {
-    after = [ "var-lib-private-yanic.mount" ];
+    after = [
+      "var-lib-private-yanic.mount"
+      "victoriametrics.service"
+      "nginx.service"
+    ];
     requires = [ "var-lib-private-yanic.mount" ];
     preStart = lib.mkBefore ''
-      until ${lib.getExe pkgs.curl} -s -o /dev/null https://vm.monitoring.htz.nbg.infra.as62028.de/ping; do
+      until ${lib.getExe pkgs.curl} -sf -o /dev/null https://vm.monitoring.htz.nbg.infra.as62028.de/ping; do
         sleep 1;
       done
     '';
-
   };
 
   services.yanic = {
