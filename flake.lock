@@ -164,53 +164,17 @@
         "type": "github"
       }
     },
-    "nix-github-actions": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1737420293,
-        "narHash": "sha256-F1G5ifvqTpJq7fdkT34e/Jy9VCyzd5XfJ9TO8fHhJWE=",
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "rev": "f4158fa080ef4503c8f4c820967d946c2af31ec9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "nix-github-actions",
-        "type": "github"
-      }
-    },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796961681,
-        "narHash": "sha256-II7rloIL0khsQcH7Sym6bA0BwzdWmdboUrTLPbq8pxM=",
-        "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
+        "lastModified": 1797089183,
+        "narHash": "sha256-xnDxh/L4PLj+cYEfC4Otfi7O0VabGMHUmFxlcRqAgJc=",
+        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.15885.d80303f81960/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2320.ff8c1669a92f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz"
-      }
-    },
-    "nixpkgs-martin": {
-      "locked": {
-        "lastModified": 1789159576,
-        "narHash": "sha256-da/XpiFhFsGJSlW1Q9X+WS1x1TE7vDaqEx5ZZ9JemmA=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "d80fa9121f722c2ab574cae026fd4827108cda50",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "d80fa9121f722c2ab574cae026fd4827108cda50",
-        "type": "github"
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
       }
     },
     "nixpkgs-unstable": {
@@ -236,9 +200,7 @@
         "disko": "disko",
         "fastd-server-side-ratelimit": "fastd-server-side-ratelimit",
         "meshviewer": "meshviewer",
-        "nix-github-actions": "nix-github-actions",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-martin": "nixpkgs-martin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "systems": "systems"
       }

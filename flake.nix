@@ -2,9 +2,8 @@
   description = "Freifunk Darmstadt gateway config";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
-    nixpkgs-martin.url = "github:nixos/nixpkgs?rev=d80fa9121f722c2ab574cae026fd4827108cda50";
     fastd-server-side-ratelimit = {
       url = "github:fnsh/fastd-server-side-ratelimit";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -18,16 +17,11 @@
       flake = false;
     };
     systems.url = "github:nix-systems/default";
-    nix-github-actions = {
-      url = "github:nix-community/nix-github-actions";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     colmena = {
       url = "github:zhaofengli/colmena";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.stable.follows = "nixpkgs";
       inputs.systems.follows = "systems";
-      inputs.nix-github-actions.follows = "nix-github-actions";
     };
 
     disko = {

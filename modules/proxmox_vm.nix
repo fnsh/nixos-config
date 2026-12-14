@@ -7,7 +7,7 @@
   networking.firewall.interfaces."mgmt".allowedTCPPorts = [ 22 ];
 
   # No logging to disk
-  services.journald.storage = "volatile";
+  services.journald.settings.Journal.Storage = "volatile";
 
   # Disable ssh access logs
   services.logrotate.enable = false;

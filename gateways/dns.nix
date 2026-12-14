@@ -9,6 +9,7 @@
     services.unbound = {
       enable = true;
       enableRootTrustAnchor = true;
+      resolveLocalQueries = false;
       settings = {
         server = {
           interface = [
