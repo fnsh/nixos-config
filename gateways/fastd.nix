@@ -7,9 +7,16 @@
 let
   meshCfg = config.services.meshGateway;
   domains = builtins.attrValues config.fnsh.sites.fnsh.domains;
-  peersDir = "/var/lib/fastd-keys-domains";
+  peersDir = "/var/lib/fastd-keys";
 
-  onboardingPrefix = domain: "onb${toString domain.id}-";
+  fastd = pkgs.fastd.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [
+      (pkgs.fetchpatch {
+        url = "https://github.com/fnsh/fastd/compare/4616c4f1af12a4cda69d35edc5aff305f4bcd57f...9c7a43c98dcdb0c493a1f73c4cf7488787812d01.diff";
+        hash = "sha256-+BvlxTKeR+mvwY+55E7RbqQkn0mvHH10ZGq2iWqseoo=";
+      })
+    ];
+  });
 
   onboardingAddr = "fe80::f421:d:1";
   onboardingPort = 15837;
@@ -19,7 +26,7 @@ let
   mkFastdConf =
     domain:
     pkgs.writeText "fastd-dom${toString domain.id}.conf" ''
-      interface "${onboardingPrefix domain}%k";
+      interface "fastd-dom${toString domain.id}-%k";
       bind any:${toString domain.fastdPort};
 
       method "null@l2tp";
@@ -33,9 +40,10 @@ let
       mtu 1312;
       include "${config.age.secrets."fastd_key_gw${toString meshCfg.gwId}".path}";
 
-      include peers from "${peersDir}/dom${toString domain.id}";
+      include peers from "${peersDir}";
 
       peer group "onboarding" {
+        interface "onb${toString domain.id}-%k";
         peer limit 50;
         on verify "true";
       }
@@ -57,7 +65,7 @@ let
       wantedBy = [ "multi-user.target" ];
 
       serviceConfig = {
-        ExecStart = "${lib.getExe pkgs.fastd} --config ${mkFastdConf domain}";
+        ExecStart = "${lib.getExe fastd} --config ${mkFastdConf domain}";
         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
         Restart = "on-failure";
         RestartSec = "5s";
@@ -106,7 +114,7 @@ in
       mode = "666";
     };
 
-    environment.systemPackages = [ pkgs.fastd ];
+    environment.systemPackages = [ fastd ];
 
     services.nginx.appendHttpConfig = ''
       limit_req_zone $server_port zone=fastd_onboarding:1m rate=30r/s;
