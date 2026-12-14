@@ -12,6 +12,8 @@
     ./yanic.nix
     ./meshviewer.nix
     ./tiles.nix
+    ./nodes-db.nix
+    ./fastd-onboarding.nix
   ];
 
   networking.hostName = "monitoring";
