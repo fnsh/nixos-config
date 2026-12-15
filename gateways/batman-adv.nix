@@ -49,6 +49,15 @@ in
 
     environment.systemPackages = [ pkgs.batctl ];
 
+    systemd.package = pkgs.systemd.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        (pkgs.fetchpatch {
+          url = "https://github.com/systemd/systemd/commit/fe4805f062a9be4e44415d4392a5db3cee123728.patch";
+          hash = "sha256-c9rWBteE64u6KVICd6bHlaLtpZI4QHnRjnXYxKEp4kI=";
+        })
+      ];
+    });
+
     systemd.network = {
       networks = lib.listToAttrs (map mkNodePeerNetwork domains);
       netdevs = lib.listToAttrs (map mkDomainBatInterface domains);
