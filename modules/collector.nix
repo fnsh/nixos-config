@@ -31,7 +31,40 @@
             metrics."system.network.conntrack.count".enabled = true;
           };
           paging = { };
-          # process = { }; Seems to be broken
+          process = {
+            include = {
+              match_type = "regexp";
+              names = [
+                "bird"
+                "fastd"
+                "kea"
+                "unbound"
+                "radvd"
+                "yanic"
+                "nginx"
+                "otelcol"
+                "victoria"
+                "grafana"
+                "postgres"
+                "martin"
+                "avis"
+              ];
+            };
+            metrics = {
+              "process.disk.io".enabled = false;
+              "process.memory.virtual".enabled = false;
+              "process.threads".enabled = true;
+              "process.context_switches".enabled = true;
+            };
+            resource_attributes = {
+              "process.cgroup".enabled = true;
+              "process.parent_pid".enabled = false;
+              "process.command".enabled = false;
+              "process.command_line".enabled = false;
+              "process.executable.path".enabled = false;
+              "process.owner".enabled = false;
+            };
+          };
           processes = { };
           system = { };
         };
