@@ -18,7 +18,10 @@
       receivers.host_metrics = {
         collection_interval = "60s";
         scrapers = {
-          cpu = { };
+          cpu.metrics."system.cpu.time".attributes = [
+            "cpu"
+            "state"
+          ];
           disk = { };
           load = { };
           filesystem = { };
