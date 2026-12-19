@@ -43,6 +43,7 @@
   environment.systemPackages = with pkgs; [
     git
     iproute2
+    iftop
     tcpdump
     htop
     btop
