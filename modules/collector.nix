@@ -64,6 +64,8 @@
               "process.executable.path".enabled = false;
               "process.owner".enabled = false;
             };
+            mute_process_exe_error = true;
+            mute_process_user_error = true;
           };
           processes = { };
           system = { };
