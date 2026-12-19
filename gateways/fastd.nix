@@ -36,6 +36,9 @@ let
       offload l2tp yes;
       persist interface no;
 
+      hide ip addresses yes;
+      log level info;
+
       mode multitap;
       mtu 1312;
       include "${config.age.secrets."fastd_key_gw${toString meshCfg.gwId}".path}";

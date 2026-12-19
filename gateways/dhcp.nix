@@ -66,6 +66,13 @@ in
       };
 
       subnet4 = map mkKeaSubnet dhcpDomains;
+
+      loggers = [
+        {
+          name = "kea-dhcp4";
+          severity = "WARN";
+        }
+      ];
     };
   };
 
