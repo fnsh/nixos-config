@@ -8,8 +8,9 @@ let
 
   ipxlat-src = pkgs.fetchgit {
     branchName = "main";
+    tag = "ipxlat-rfc-v3";
     url = "https://codeberg.org/IPv6-Monostack/ipxlat-net-next.git";
-    outputHash = "sha256-erYa3MsasHrbrYkKFLp6AxXveAVjasmEBPR4BESA2kA=";
+    outputHash = "sha256-JnfhDnhrHVENhZ64ibARMUc19utAxP8cybAq4o4ikbs=";
   };
 
   ipxlat-ctl-ynl = pkgs.writeShellApplication {
