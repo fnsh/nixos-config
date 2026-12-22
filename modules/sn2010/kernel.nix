@@ -1,11 +1,5 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
-  # Use console
-  boot.kernelParams = [ "console=ttyS0,115200n8" ];
-  environment.systemPackages = [
-    pkgs.mstflint
-  ];
-
   boot.kernelPatches = [
     {
       name = "mlx-config";
@@ -35,35 +29,34 @@
         LEDS_MLXREG = yes;
         LEDS_MLXCPLD = yes;
 
+        NET_IPIP = module;
+        NET_IPGRE_DEMUX = module;
+        NET_IPGRE = module;
+        IPV6_GRE = module;
+        IP_MROUTE_MULTIPLE_TABLES = yes;
+        IP_MULTIPLE_TABLES = yes;
+        IPV6_MULTIPLE_TABLES = yes;
+        BRIDGE = module;
+        VLAN_8021Q = module;
+        BRIDGE_VLAN_FILTERING = yes;
+        BRIDGE_IGMP_SNOOPING = yes;
+        NET_SWITCHDEV = yes;
+        MLXSW_MINIMAL = yes;
+        MLXSW_SPECTRUM = module;
+        MLXSW_SPECTRUM_DCB = yes;
+        NET_SCH_PRIO = module;
+        NET_SCH_RED = module;
+        NET_SCH_INGRESS = module;
+        NET_CLS = yes;
+        NET_CLS_ACT = yes;
+        NET_CLS_MATCHALL = module;
+        NET_ACT_GACT = module;
+        NET_ACT_MIRRED = module;
+        NET_ACT_SAMPLE = module;
+        NET_ACT_VLAN = module;
+        NET_L3_MASTER_DEV = yes;
+        NET_VRF = module;
 
-        NET_IPIP=module;
-        NET_IPGRE_DEMUX=module;
-        NET_IPGRE=module;
-        IPV6_GRE=module;
-        IP_MROUTE_MULTIPLE_TABLES=yes;
-        IP_MULTIPLE_TABLES=yes;
-        IPV6_MULTIPLE_TABLES=yes;
-        BRIDGE=module;
-        VLAN_8021Q=module;
-        BRIDGE_VLAN_FILTERING=yes;
-        BRIDGE_IGMP_SNOOPING=yes;
-        NET_SWITCHDEV=yes;
-        MLXSW_MINIMAL=yes;
-        MLXSW_SPECTRUM=module;
-        MLXSW_SPECTRUM_DCB=yes;
-        NET_SCH_PRIO=module;
-        NET_SCH_RED=module;
-        NET_SCH_INGRESS=module;
-        NET_CLS=yes;
-        NET_CLS_ACT=yes;
-        NET_CLS_MATCHALL=module;
-        NET_ACT_GACT=module;
-        NET_ACT_MIRRED=module;
-        NET_ACT_SAMPLE=module;
-        NET_ACT_VLAN=module;
-        NET_L3_MASTER_DEV=yes;
-        NET_VRF=module;
-       
         NET_DEVLINK = yes;
         I2C = yes;
         I2C_BOARDINFO = yes;
@@ -164,9 +157,4 @@
       };
     }
   ];
-
-  # Retain interface names from driver
-  services.udev.extraRules = ''
-    SUBSYSTEM=="net", ACTION=="add", DRIVERS=="mlxsw_spectrum*", NAME="sw$attr{phys_port_name}"
-  '';
 }

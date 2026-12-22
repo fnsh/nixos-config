@@ -142,14 +142,14 @@
           "swooter1" = {
             deployment.targetHost = "swooter1";
             imports = [
-              ./modules/sn2010.nix
+              ./modules/sn2010
               ./machines/swooter1
             ];
           };
           "swooter2" = {
             deployment.targetHost = "swooter2";
             imports = [
-              ./modules/sn2010.nix
+              ./modules/sn2010
               ./machines/swooter2
             ];
           };
