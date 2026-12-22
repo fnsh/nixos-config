@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   networking.hostName = "swtest";
 
@@ -27,4 +27,8 @@
       "dmask=0022"
     ];
   };
+
+  environment.systemPackages = [
+    pkgs.picocom
+  ];
 }
